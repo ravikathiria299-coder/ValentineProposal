@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urgent Briefing for Dharti</title>
+    <style>
+        :root {
+            --primary-pink: #ff4b6e;
+            --deep-rose: #d4145a;
+            --gold: #ffd700;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #ff4e50, #f9d423, #e73c7e, #23a6d5);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Changed to min-height and auto overflow for mobile scroll */
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 2rem; /* Reduced for better mobile fit */
+            border-radius: 40px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            border: 4px solid white;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Desktop specific padding */
+        @media (min-width: 768px) {
+            #container { padding: 3.5rem; }
+        }
+
+        h1 {
+            background: linear-gradient(to right, #d4145a, #ff4b6e, #d4145a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            animation: textFlow 3s linear infinite;
+        }
+
+        @media (min-width: 768px) {
+            h1 { font-size: 2.5rem; }
+        }
+
+        @keyframes textFlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        p {
+            color: #333;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            p { font-size: 1.3rem; }
+        }
+
+        .name-highlight {
+            color: var(--deep-rose);
+            font-weight: 900;
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 10px;
+            text-decoration: underline wavy var(--gold);
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column; /* Stack buttons on mobile */
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            min-height: 150px;
+        }
+
+        @media (min-width: 768px) {
+            .btn-container { flex-direction: row; }
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            width: 100%; /* Full width on mobile */
+            max-width: 250px;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4b6e, #ffd700);
+            color: white;
+            animation: pulseYes 1.5s infinite;
+        }
+
+        @keyframes pulseYes {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 75, 110, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 75, 110, 0); }
+            100% { transform: scale(1); }
+        }
+
+        #noBtn {
+            background-color: #444;
+            color: white;
+            position: relative; /* Changed to relative so it stays in flow until hovered */
+        }
+
+        .hidden { display: none; }
+
+        .floating-emoji {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 4s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="quiz-box">
+            <div style="font-size: 60px;">👑</div>
+            <span class="name-highlight">Hey Dharti,</span>
+            <h1>Official Request for Permanent Valentine Status</h1>
+            <p>After a thorough review of your performance as "The Best Wife," I have decided to renew your contract. <br><br><strong>Will you be my Valentine?</strong></p>
+            
+            <div class="btn-container">
+                <button id="yesBtn" onclick="celebrate()">Yes, I'd love to!</button>
+                <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">Absolutely Not</button>
+            </div>
+        </div>
+
+        <div id="celebration" class="hidden">
+            <div style="font-size: 80px;">💖</div>
+            <h1>EXCELLENT CHOICE!</h1>
+            <p>You have successfully avoided a major domestic glitch. Confirmations have been dispatched to the authorities.</p>
+            <p style="font-size: 2rem; color: #ff4b6e;"><strong>I love you, Baku!</strong></p>
+        </div>
+    </div>
+
+    <form id="emailForm1" action="https://formspree.io/f/xdadqqeg" method="POST" style="display:none;">
+        <input type="text" name="Subject" value="⚠️ URGENT: Valentine Contract Renewed by Dharti (Baku)">
+        <input type="email" name="To" value="ravi.kathiria299@gmail.com">
+        <textarea name="message">OFFICIAL NOTIFICATION: User: Dharti Action: Accepted Valentine Invitation 2026. Ravi, get the flowers ready.</textarea>
+    </form>
+
+    <form id="emailForm2" action="https://formspree.io/f/xjgonnoy" method="POST" style="display:none;">
+        <input type="text" name="Subject" value="⚠️ URGENT: Vali Has Accepted the Valentine Contract Renewal!">
+        <input type="email" name="To" value="dhartikhokhar206@gmail.com">
+        <textarea name="message">OFFICIAL NOTIFICATION: Dharti, you accepted! Be ready for lots of LOVEEEE!</textarea>
+    </form>
+
+
+    <script>
+        function createAmbientEmoji() {
+            const emojis = ['✨', '💖', '🌸', '🌹', '💎'];
+            const emoji = document.createElement('div');
+            emoji.className = 'floating-emoji';
+            emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(emoji);
+            setTimeout(() => emoji.remove(), 4000);
+        }
+        setInterval(createAmbientEmoji, 400);
+
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            // Switch to absolute positioning only when moved
+            btn.style.position = 'absolute';
+            
+            // Constrain movement within the visible window
+            const maxX = window.innerWidth - btn.offsetWidth - 20;
+            const maxY = window.innerHeight - btn.offsetHeight - 20;
+            
+            const x = Math.max(10, Math.random() * maxX);
+            const y = Math.max(10, Math.random() * maxY);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            if(currentSize < 60) { // Limit growth so it doesn't break the layout
+                yesBtn.style.fontSize = (currentSize + 3) + 'px';
+                yesBtn.style.padding = (parseFloat(window.getComputedStyle(yesBtn).paddingTop) + 2) + 'px ' + (parseFloat(window.getComputedStyle(yesBtn).paddingLeft) + 4) + 'px';
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('quiz-box').classList.add('hidden');
+            document.getElementById('celebration').classList.remove('hidden');
+            
+            // Submit both forms
+            [document.getElementById('emailForm1'), document.getElementById('emailForm2')].forEach(form => {
+                const formData = new FormData(form);
+                fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+            });
+
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-emoji';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = '30px';
+                document.body.appendChild(heart);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
